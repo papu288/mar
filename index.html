@@ -1,0 +1,128 @@
+<!DOCTYPE html>   
+    <head>
+<title>PARA MARTHA</title>
+<style>
+    /* Es posible que tengas preguntas de que si verdaderamente llo hice yo dejame decirte que soy capas de hacer esto
+    y tambien es posible que no revices mi codigo y no veas esto de cualquier modo si lo ves estas de suerte te voy a 
+    contar de mi */
+    body {
+background-color: #18141c; 
+  color: #f4efe6;
+      font-family: 'Georgia',serif;
+    display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      min-height: 100vh;
+      margin: 0;
+    padding: 20px;
+      text-align:center;
+     }
+     #peruanos-armador {
+      width:280px; 
+      max-width:90%;
+      border-radius:200px; 
+ transition: transform 0.3s ease;
+      filter: drop-shadow(0 12px 25px rgba(0, 0, 0, 0.7));
+    }
+    /* te deseo corazon y te quiero dedicar una cancion coqueta se llama juegos de seduccion de soda stereo
+    */
+    @keyframes girar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+    }
+    .pollo {
+    animation: girar 4s linear infinite;
+    }
+    .pollo2 {
+    box-shadow: 0 0 25px rgba(212, 163, 115, 0.5);
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 28px;
+      font-size: 16px;
+      font-family: inherit;
+      background-color: #d4a373;
+      color: #18141c;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background-color: #e6be98;
+      transform: scale(1.05);
+    }
+    .carta {
+      max-width: 500px;
+      margin-top: 30px;
+      padding: 25px;
+   background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('f.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #ffffff;
+      border-radius: 12px;
+      line-height: 1.7;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      opacity: 0; 
+      transform: translateY(15px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .carta.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+</style>
+
+
+    </head>
+    <body>
+   <img id="peruanos-armador" src="pecausa.jpg" alt="Tocadiscos"><br>
+  <button id="btn-play">precioname</button>
+  <audio id="mi-audio" src="lago.mp3"></audio><div id="carta" class="carta">
+<!-- sabes desde los 12 me empeso a llamar la programacion y no lo se tal ves la siga estudiando y graduarme como ingeniero
+ en el ipn, quiero continuar con mis estudios -->
+    <h2>Para Martha</h2>
+    <p>
+     Hola Martha, soy un poco pésimo para redactar cartas  a mano disculpa mi letra en fin solo quiero decirte unas cosas, esto escrito a mano y de un solo pensar, como si estuviera frente a frente de ti. 
+martha
+la distancia no la comprendo, a pesar de estar lejos te sigo amando, veo el reflejo de tu alma en la luna, deseo cada dia uno tras otro el poder verte, he incluso después de verte a los segundos necesito verse reflejados en tus ojos corazón, quiero escapar de mi mundo e ir al tuyo, quedarme ahí para siempre, que el tiempo se detenga, te necesito cerca de mi. Tus labios con los míos y tu aroma en mi piel.
+sabes que me enamoro de ti?
+cuando te conoci lo que me enamoro de ti fue: tu timidez al hacer las cosas, pero extrañamente con una seguridad inexplicable, una vos tan dulse que me hacia vibrar en amor, una actitud y mirada hacia el futuro y lo que mas me enamoro de ti, fueron esos bellas estrellas en tus ojos de color canela que me derretian hasta el alma fue un milagro conocerte, llegaste a tiempo, te amo martha (cabe aclarar que cuando te digo por tu nombre, por que te lo digo enserio, no lo mal interpretes por favor)
+lo que siento por ti es real, tan real como lo que más crees, quiero estar siempre contigo, agarrar tu mano y envejecer.
+ toda la carta jira a una sola pregunta y es el motivo….
+
+
+    </p>
+      <h4> quieres vivir 2027 conmigo?</h4>
+  </div>
+  
+<script>
+    const imagen = document.getElementById('peruanos-armador');
+    const audio = document.getElementById('mi-audio');
+    const boton = document.getElementById('btn-play');
+    const carta = document.getElementById('carta');
+
+    function alternarMusica() {
+      if (audio.paused) {
+        audio.play();
+        boton.textContent = 'Pausar';
+     //aqui si utilise un poco de ayuda pero te lo juro solo para corregir errores, llevo mas de 1 año sin hacer esto
+        imagen.classList.add('pollo');
+        carta.classList.add('pollo2', 'visible');
+      } else {
+        audio.pause();
+        boton.textContent = 'hola';
+        imagen.classList.remove('pollo');
+      }
+    }
+    boton.addEventListener('click', alternarMusica);
+    imagen.addEventListener('click', alternarMusica);
+  </script>
+    </body>
+</html>
